@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Surprises Act Enforcement Research</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Source Serif Pro', serif;
+            background: #f6f6f6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 2px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            max-width: 600px;
+            width: 100%;
+            border-top: 4px solid #8e44ad;
+        }
+        
+        .header {
+            margin-bottom: 24px;
+        }
+        
+        .kicker {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #8e44ad;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-family: sans-serif;
+        }
+        
+        .headline {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        
+        .subhead {
+            font-size: 16px;
+            color: #333;
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+        
+        .byline {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .chart-section {
+            margin: 24px 0;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        
+        .chart-subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+        
+        .chart {
+            width: 100%;
+            height: 280px;
+            margin-bottom: 12px;
+        }
+        
+        .axis {
+            stroke: #999;
+            stroke-width: 0.5;
+        }
+        
+        .axis-label {
+            font-family: sans-serif;
+            font-size: 10px;
+            fill: #666;
+        }
+        
+        .grid-line {
+            stroke: #e6e6e6;
+            stroke-width: 0.5;
+        }
+        
+        .bar-federal {
+            fill: #8e44ad;
+            opacity: 0.9;
+        }
+        
+        .bar-state {
+            fill: #3498db;
+            opacity: 0.9;
+        }
+        
+        .bar-shared {
+            fill: #e67e22;
+            opacity: 0.9;
+        }
+        
+        .bar-shared-collab {
+            fill: #27ae60;
+            opacity: 0.9;
+        }
+        
+        .source-note {
+            font-size: 10px;
+            color: #999;
+            font-family: sans-serif;
+            text-align: right;
+            margin-top: 8px;
+        }
+        
+        .key-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            padding: 16px;
+            background: #f8f8f8;
+            border-left: 3px solid #8e44ad;
+        }
+        
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-family: sans-serif;
+            margin-top: 4px;
+        }
+        
+        .analysis {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .analysis-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        .methodology {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+            padding: 12px;
+            background: #f8f8f8;
+            border-radius: 2px;
+            margin-bottom: 16px;
+        }
+        
+        .purple-accent {
+            color: #8e44ad;
+            font-weight: 600;
+        }
+        
+        .paper-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .paper-button {
+            display: inline-block;
+            background: #8e44ad;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 2px;
+            font-family: sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s;
+        }
+        
+        .paper-button:hover {
+            background: #9b59b6;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="kicker">Healthcare Policy</div>
+            <h1 class="headline">No Surprises Act enforcement creates unequal treatment across award distribution</h1>
+            <div class="subhead">Quantile regression analysis reveals federal enforcement yields higher awards, especially for high-value disputes</div>
+            <div class="byline">Research by Peter Readman, Hunter College CUNY</div>
+        </div>
+        
+        <div class="key-stats">
+            <div class="stat">
+                <span class="stat-number">-1.4</span>
+                <div class="stat-label">Shared (collab) effect at 80th percentile</div>
+            </div>
+            <div class="stat">
+                <span class="stat-number">130K</span>
+                <div class="stat-label">Disputes analyzed</div>
+            </div>
+            <div class="stat">
+                <span class="stat-number">+0.2</span>
+                <div class="stat-label">State advantage at median</div>
+            </div>
+        </div>
+        
+        <div class="chart-section">
+            <div class="chart-title">Enforcement effects vary across award distribution</div>
+            <div class="chart-subtitle">Effect on prevailing offer-to-QPA ratio relative to federal enforcement, by quantile</div>
+            
+            <svg class="chart" viewBox="0 0 600 280">
+                <!-- Grid lines -->
+                <line x1="80" y1="40" x2="80" y2="240" class="axis"/>
+                <line x1="80" y1="240" x2="540" y2="240" class="axis"/>
+                
+                <!-- Y-axis grid -->
+                <line x1="80" y1="60" x2="540" y2="60" class="grid-line"/>
+                <line x1="80" y1="100" x2="540" y2="100" class="grid-line"/>
+                <line x1="80" y1="140" x2="540" y2="140" class="grid-line"/>
+                <line x1="80" y1="180" x2="540" y2="180" class="grid-line"/>
+                <line x1="80" y1="220" x2="540" y2="220" class="grid-line"/>
+                
+                <!-- Zero line -->
+                <line x1="80" y1="140" x2="540" y2="140" class="zero-line"/>
+                
+                <!-- Y-axis labels -->
+                <text x="75" y="65" text-anchor="end" class="axis-label">0.5</text>
+                <text x="75" y="105" text-anchor="end" class="axis-label">0.0</text>
+                <text x="75" y="145" text-anchor="end" class="axis-label">-0.5</text>
+                <text x="75" y="185" text-anchor="end" class="axis-label">-1.0</text>
+                <text x="75" y="225" text-anchor="end" class="axis-label">-1.5</text>
+                
+                <!-- X-axis labels -->
+                <text x="120" y="255" text-anchor="middle" class="axis-label">0.2</text>
+                <text x="180" y="255" text-anchor="middle" class="axis-label">0.3</text>
+                <text x="240" y="255" text-anchor="middle" class="axis-label">0.4</text>
+                <text x="300" y="255" text-anchor="middle" class="axis-label">0.5</text>
+                <text x="360" y="255" text-anchor="middle" class="axis-label">0.6</text>
+                <text x="420" y="255" text-anchor="middle" class="axis-label">0.7</text>
+                <text x="480" y="255" text-anchor="middle" class="axis-label">0.8</text>
+                
+                <!-- State line (yellow) - peaks around 0.35 quantile then declines -->
+                <path d="M 120,105 L 160,105 L 200,85 L 240,90 L 300,105 L 360,125 L 420,145 L 480,155" stroke="#f1c40f" stroke-width="3" fill="none" opacity="0.9"/>
+                
+                <!-- Shared line (light blue) - relatively flat around -0.5 to -0.7 -->
+                <path d="M 120,125 L 160,130 L 200,135 L 240,140 L 300,145 L 360,155 L 420,160 L 480,165" stroke="#74c0fc" stroke-width="3" fill="none" opacity="0.9"/>
+                
+                <!-- Shared (collaborative) line (dark blue) - steady decline to -1.4 -->
+                <path d="M 120,125 L 160,130 L 200,140 L 240,150 L 300,160 L 360,180 L 420,200 L 480,215" stroke="#1971c2" stroke-width="3" fill="none" opacity="0.9"/>
+                
+                <!-- Legend -->
+                <rect x="350" y="50" width="12" height="3" fill="#f1c40f" opacity="0.9"/>
+                <text x="366" y="58" class="axis-label">State</text>
+                <rect x="350" y="65" width="12" height="3" fill="#74c0fc" opacity="0.9"/>
+                <text x="366" y="73" class="axis-label">Shared</text>
+                <rect x="350" y="80" width="12" height="3" fill="#1971c2" opacity="0.9"/>
+                <text x="366" y="88" class="axis-label">Shared (Collaborative)</text>
+            </svg>
+            
+            <div class="source-note">Source: CMS Independent Dispute Resolution Public Use Files, 2023 Q1-2024 Q2</div>
+        </div>
+        
+        <div class="analysis">
+            <div class="analysis-text">
+                This study examines how <span class="purple-accent">enforcement variation</span> under the No Surprises Act creates systematic disparities in arbitration awards. Using quantile regression analysis of comprehensive CMS data, the research reveals that federal enforcement yields higher awards especially for high-value disputes, suggesting unequal treatment under a federal law designed to provide uniform patient protection.
+            </div>
+            
+            <div class="methodology">
+                <strong>Methodology:</strong> Quantile regression analysis of 130K arbitration disputes from CMS IDR data spanning 6 quarters (2023 Q1-2024 Q2). Analysis examines award effects across the distribution, controlling for dispute characteristics and using air ambulance cases for causal identification where federal jurisdiction eliminates selection bias.
+            </div>
+        </div>
+        
+        <div class="paper-link">
+            <a href="2025_no-surprises-preliminary.pdf" class="paper-button" target="_blank">View Full Research Paper</a>
+        </div>
+    </div>
+</body>
+</html>
